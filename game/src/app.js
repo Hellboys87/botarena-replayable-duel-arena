@@ -31,9 +31,21 @@ function botDot(botId) {
   return `<span class="dot" style="background:${bot.color}"></span>${escapeHtml(bot.name)}`;
 }
 
+// Engine reason codes are machine-readable; show players plain language
+// instead (e.g. "at-or-below-cost" reads as jargon in the order log).
+const INVALID_REASON_LABELS = {
+  'not-integer': 'not a whole number',
+  'at-or-below-cost': 'at or below cost',
+  'above-ceiling': 'above ceiling',
+  'insufficient-capacity': 'not enough capacity left',
+};
+
 function bidCell(bid, valid, reason, isWinner) {
   if (bid === null || bid === undefined) return '<span class="pass-badge">pass</span>';
-  if (!valid) return `<span class="invalid-badge">${bid} · ${escapeHtml(reason)}</span>`;
+  if (!valid) {
+    const label = INVALID_REASON_LABELS[reason] || reason;
+    return `<span class="invalid-badge" title="Invalid bid — treated as a pass">${bid} · invalid: ${escapeHtml(label)}</span>`;
+  }
   return `<b>${bid}</b>${isWinner ? ' <span class="won-badge">wins</span>' : ''}`;
 }
 
