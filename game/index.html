@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<meta name="description" content="Sealed-bid delivery-order duels between deterministic bots. Same seed, same log, seat-swapped replay, leaderboard, version comparison and a documented bot interface.">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">⚔</div>
+    <div>
+      <h1>BotArena</h1>
+      <p>Replayable sealed-bid duels for autonomous bots</p>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="BotArena screens">
+    <button type="button" data-screen="arena" class="tab is-active">Arena</button>
+    <button type="button" data-screen="replay" class="tab">Replay</button>
+    <button type="button" data-screen="leaderboard" class="tab">Leaderboard</button>
+    <button type="button" data-screen="compare" class="tab">Version compare</button>
+    <button type="button" data-screen="developer" class="tab">Developer</button>
+  </nav>
+</header>
+
+<main id="app">
+  <section id="screen-arena" class="screen is-active" aria-label="Live duel arena"></section>
+  <section id="screen-replay" class="screen" aria-label="Duel replay"></section>
+  <section id="screen-leaderboard" class="screen" aria-label="Round-robin leaderboard"></section>
+  <section id="screen-compare" class="screen" aria-label="Bot version comparison"></section>
+  <section id="screen-developer" class="screen" aria-label="Developer interface"></section>
+</main>
+
+<footer class="footer">
+  <span>30 orders · size 1–5 · ceiling 8–28 · cost 3/unit · 24 capacity per playing · lowest valid bid wins</span>
+  <span id="tie-rule-footer"></span>
+</footer>
+
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>
